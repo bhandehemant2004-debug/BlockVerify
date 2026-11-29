@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: blockverify
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/blockverify}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 15MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./uploads}
+    max-file-size-bytes: ${MAX_FILE_SIZE_BYTES:5242880}
+    max-files-per-request: 5
+  blockchain:
+    rpc-url: ${BLOCKCHAIN_RPC_URL:}
+    contract-address: ${CONTRACT_ADDRESS:}
+    owner-private-key: ${OWNER_PRIVATE_KEY:}
+    chain-id: ${BLOCKCHAIN_CHAIN_ID:80002}
+    gas-price-gwei: ${BLOCKCHAIN_GAS_PRICE_GWEI:35}
+    gas-limit: ${BLOCKCHAIN_GAS_LIMIT:300000}
+    rpc-timeout-seconds: ${BLOCKCHAIN_RPC_TIMEOUT_SECONDS:20}
+    max-retries: ${BLOCKCHAIN_MAX_RETRIES:3}
+    retry-delay-ms: ${BLOCKCHAIN_RETRY_DELAY_MS:500}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
+  crypto:
+    aes-master-key: ${AES_MASTER_KEY:}
+  admin:
+    full-name: ${ADMIN_FULL_NAME:System Administrator}
+    email: ${ADMIN_EMAIL:admin@blockverify.com}
+    password: ${ADMIN_PASSWORD:}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
